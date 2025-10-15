@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+</head>
+<body>
+
+<script th:fragment="script">
+    var url = '';
+    
+    $(document).ready(function() {
+        // Configurar o clique nos botões de EXCLUIR (abre modal)
+        $('button[id*="btn_tarefas/excluir/"]').click(function() {
+            var id = $(this).attr('id').split("_")[1];
+            url = "/tarefas/excluir/" + id.split("/").pop();
+            console.log("URL de exclusão definida: " + url);
+            // O modal já abre automaticamente por causa do data-target="#myModal"
+        });
+        
+        // Configurar o clique nos botões de EDITAR (redireciona direto)
+        $('button[id*="btn_tarefas/editar/"]').click(function() {
+            var id = $(this).attr('id').split("_")[1];
+            var editUrl = "/tarefas/editar/" + id.split("/").pop();
+            console.log("Redirecionando para edição: " + editUrl);
+            window.location.href = editUrl;
+        });
+        
+        // Configurar o clique no botão de confirmação do modal (exclusão)
+        $('#ok_confirm').click(function() {
+            console.log("Confirmando exclusão para: " + url);
+            if (url) {
+                window.location.href = url;
+            }
+        });
+        
+        // Inicializar popovers (se houver)
+        $('[data-toggle="popover"]').popover();
+    });
+</script>
+
+</body>
+</html>

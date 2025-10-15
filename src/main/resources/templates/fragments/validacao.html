@@ -1,0 +1,13 @@
+<html>
+<head><meta charset="UTF-8"></head>
+<body>
+ 	<div th:fragment="validacao">
+    <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+        <h4>Erros de Validação:</h4>
+        <ul>
+            <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+        </ul>
+    </div>
+</div>		
+</body>
+</html>	

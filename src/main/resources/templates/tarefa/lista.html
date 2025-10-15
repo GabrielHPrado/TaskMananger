@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas</title>
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    
+    <!-- Incluir jQuery ANTES do Bootstrap -->
+    <script src="/webjars/jquery/3.5.1/jquery.min.js"></script>
+    <script src="/webjars/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+<h1>Lista de Tarefas</h1>
+
+<div th:replace="~{fragments/alert}"></div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Data Entrega</th>
+            <th>Responsável</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="tarefa : ${tarefas}">
+            <td th:text="${tarefa.id}">1</td>
+            <td th:text="${tarefa.nome}">Criação de conteúdo</td>
+            <td th:text="${#temporals.format(tarefa.dataEntrega, 'dd/MM/yyyy')}">16/08/2024</td>
+            <td th:text="${tarefa.responsavel}">Luciane</td>
+            <td>
+                <!-- Botão Editar -->
+                <button th:id="'btn_tarefas/editar/' + ${tarefa.id}" 
+                        type="button"
+                        class="btn btn-info btn-sm">
+                    Editar
+                </button>
+                
+                <!-- Botão Excluir -->
+                <button th:id="'btn_tarefas/excluir/' + ${tarefa.id}" 
+                        type="button"
+                        class="btn btn-danger btn-sm" 
+                        data-toggle="modal"
+                        data-target="#myModal">
+                    Excluir 
+                </button>
+            </td>
+        </tr>
+        <tr th:if="${tarefas.empty}">
+            <td colspan="5" style="text-align: center;">Nenhuma tarefa encontrada</td>
+        </tr>
+    </tbody>
+</table>
+
+<div th:replace="~{fragments/modal}"></div>
+
+<p>
+    <a th:href="@{/tarefas/cadastro}" class="btn btn-success">Nova Tarefa</a>
+    <a th:href="@{/}" class="btn btn-secondary">Voltar para o início</a>
+</p>
+
+<div>&copy; 2024 <span th:text="${#temporals.year(#temporals.createNow())}">2024</span> - Gerenciador de Tarefas</div>
+
+<div th:replace="~{fragments/script}"></div>
+
+</body>
+</html>
